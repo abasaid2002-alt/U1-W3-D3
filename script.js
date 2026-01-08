@@ -1,64 +1,46 @@
-// selezione degli elementi dal DOM
-const input = document.getElementById("task-input");
-const addBtn = document.getElementById("add-btn");
-const taskList = document.getElementById("task-list");
-
-// funzione che crea un nuovo <li> completo (testo + bottone elimina)
-const createTaskElement = function (text) {
-  // <li>
-  const li = document.createElement("li");
-  li.className = "task-item";
-
-  // <span> con il testo del task
-  const span = document.createElement("span");
-  span.className = "task-text";
-  span.innerText = text;
-
-  // bottone elimina
-  const deleteBtn = document.createElement("button");
-  deleteBtn.className = "delete-btn";
-  deleteBtn.innerText = "✖";
-
-  // clic sul testo del task → segna come completato / non completato
-  span.onclick = function () {
-    span.classList.toggle("completed");
-  };
-
-  // clic sul bottone elimina → rimuove l'intero <li>
-  deleteBtn.onclick = function () {
-    li.remove();
-  };
-
-  // montiamo il li: [ span | bottone ]
-  li.appendChild(span);
-  li.appendChild(deleteBtn);
-
-  return li;
+const handleSubmit = function (e) {
+  e.preventDefault();
+  addTask();
+  attachComplete();
+  attachDelete();
 };
 
-// funzione che legge il valore dell'input e aggiunge un nuovo task alla lista
 const addTask = function () {
-  const text = input.value.trim();
-
-  if (text === "") {
-    // niente testo → non aggiungo nulla
-    return;
-  }
-
-  const newTask = createTaskElement(text);
-  taskList.appendChild(newTask);
-
-  // reset input
-  input.value = "";
-  input.focus();
+  let tasks = document.querySelector("#tasks");
+  let inputField = document.querySelector("#newTask input");
+  let newTask = `
+      <div class="task">
+          <span id="taskname">
+              ${inputField.value}
+          </span>
+          <button class="delete">
+              <i class="far fa-trash-alt"></i>
+          </button>
+      </div>
+  `;
+  tasks.innerHTML += newTask;
+  inputField.value = "";
 };
 
-// click sul bottone "Aggiungi"
-addBtn.addEventListener("click", addTask);
-
-// premi Enter dentro l’input → aggiungi il task
-input.addEventListener("keyup", function (event) {
-  if (event.key === "Enter") {
-    addTask();
+const attachComplete = function () {
+  let allTasks = document.querySelectorAll(".task");
+  for (let i = 0; i < allTasks.length; i++) {
+    allTasks[i].addEventListener("click", function () {
+      this.classList.toggle("completed");
+    });
   }
-});
+};
+
+const attachDelete = function () {
+  let allDeleteButtons = document.querySelectorAll(".delete");
+  for (let i = 0; i < allDeleteButtons.length; i++) {
+    allDeleteButtons[i].addEventListener("click", function () {
+      this.parentNode.remove();
+    });
+  }
+};
+
+window.onload = function () {
+  let form = document.querySelector("form");
+  form.addEventListener("submit", handleSubmit);
+};

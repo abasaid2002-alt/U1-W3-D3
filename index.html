@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Task List in JavaScript</title>
+    <title>EPICODE to-do list</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main class="app">
-      <h1>Task List</h1>
-
-      <div class="input-group">
-        <input type="text" id="task-input" placeholder="Inserisci un nuovo task..." />
-        <button id="add-btn">Aggiungi</button>
+    <div class="container">
+      <div id="newTask">
+        <form>
+          <input type="text" placeholder="Aggiungi un task qui" required />
+          <button id="addButton">Crea</button>
+        </form>
       </div>
-
-      <ul id="task-list">
-        <!-- i task verranno inseriti qui via JavaScript -->
-      </ul>
-    </main>
-
+      <div id="tasks"></div>
+    </div>
     <script src="./script.js"></script>
   </body>
 </html>
